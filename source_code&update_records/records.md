@@ -18,3 +18,7 @@ First release for the preprint
 1. Slightly adjusted core analysis code structure and GUI.
 2. Changed the file name style for smoother PyInstaller packaging.
 3. Solved a skimage cache check issue in last packaged version. 
+
+# v.2.1.1 (261218)
+
+Added visual demonstrations to the GitHub README in English, Simplified Chinese, Traditional Chinese and Japanese.
