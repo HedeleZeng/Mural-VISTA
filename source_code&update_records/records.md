@@ -22,3 +22,7 @@ First release for the preprint
 # v.2.1.1 (261218)
 
 Added visual demonstrations to the GitHub README in English, Simplified Chinese, Traditional Chinese and Japanese.
+
+## AI Trainer (261220)
+
+Added [AI Trainer](../AI_trainer), a separate desktop tool for training a mesh segmentation model and applying it to new meshes. The READMEs now compare three test predictions with reviewed annotations.

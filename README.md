@@ -2,7 +2,7 @@
 
 **How does a mural cell wrap around a blood vessel?** Mural-VISTA traces the cell’s centerlines, measures its 3D shape and branching pattern, and quantifies its position relative to a registered vessel surface.
 
-[简体中文](READMEs/README.zh-Simp.md) · [繁體中文](READMEs/README.zh-Trad.md) · [日本語](READMEs/README.ja.md) · [Quick start](#quick-start) · [Analysis guide](docs/guide.md) · [Preprint](https://doi.org/10.64898/2026.08.27.747487)
+[简体中文](READMEs/README.zh-Simp.md) · [繁體中文](READMEs/README.zh-Trad.md) · [日本語](READMEs/README.ja.md) · [Quick start](#quick-start) · [AI Trainer](AI_trainer) · [Analysis guide](docs/guide.md) · [Preprint](https://doi.org/10.64898/2026.08.27.747487)
 
 ![A pericyte rotates in three synchronized views showing its centerlines, segmented regions and position on a vessel.](assets/cell-vessel.gif)
 
@@ -26,13 +26,19 @@ The same pericyte rotates in all three views. The left shows selected endpoints 
 
 **Do the branches meet?** Both synthetic structures have exactly the same binary XY projection. As they rotate, A reveals a junction and B reveals two paths at different depths.
 
-## From 3D meshes to AI training data
+## Train a segmentation model without writing code
+
+Biologists can review the regions on each mesh in Mural-VISTA, then open [AI Trainer](AI_trainer). Click **Train model** and select the folder of annotated meshes. Once training finishes, click **Segment meshes** to label new meshes automatically.
 
 ![A biologist at a computer selects endpoints and reviews cell regions. Three example pairs show how a mesh and its segmentation form a dataset.](assets/training-dataset.png)
 
-Biologists can annotate their own meshes **without writing code**. Pair each 3D cell surface with the reviewed regions exported by Mural-VISTA to build a training dataset. Converting the pairs to a particular model’s input format is a separate step.
-
 Researcher illustration by [いらすとや](https://www.irasutoya.com/2020/11/blog-post_45.html).
+
+![Three selected test meshes. Each row compares the input mesh, the automatic prediction and the reviewed annotation from the same view.](assets/ai-segmentation.png)
+
+We used **263 meshes for training, 61 for validation and 77 for testing**. The figure shows three selected test examples. Across all 77 test meshes, the mean area-weighted Dice score was **0.643**.
+
+Training the **mesh-only DiffusionNet** on one NVIDIA RTX A5000 Laptop GPU (16 GB) took **1 min 34 s** for 49 epochs, including validation. This time excludes mesh preparation and testing.
 
 ---
 
